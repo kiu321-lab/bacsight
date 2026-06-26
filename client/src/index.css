@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BACSIGHT · 百覽  v5 — Design-accurate rebuild
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background:           220 45% 7%;
+    --foreground:           43 25% 88%;
+    --card:                 222 42% 10%;
+    --card-foreground:      43 25% 88%;
+    --popover:              222 42% 12%;
+    --popover-foreground:   43 25% 88%;
+    --primary:              43 58% 50%;
+    --primary-foreground:   220 45% 7%;
+    --secondary:            222 38% 14%;
+    --secondary-foreground: 43 18% 72%;
+    --muted:                222 38% 12%;
+    --muted-foreground:     220 14% 46%;
+    --accent:               355 72% 44%;
+    --accent-foreground:    43 25% 92%;
+    --destructive:          0 78% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border:               222 28% 19%;
+    --input:                222 38% 13%;
+    --ring:                 43 58% 50%;
+    --radius:               0.6rem;
+
+    --gold:       43 58% 50%;
+    --gold-light: 43 62% 64%;
+    --gold-dim:   43 38% 32%;
+    --banker:     355 75% 48%;
+    --player:     213 75% 48%;
+    --tie:        142 55% 38%;
+  }
+  .dark { /* mirror :root */ }
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans TC', 'Inter', sans-serif;
+    min-height: 100dvh;
+    background-color: hsl(220 45% 7%);
+    /* Brocade diamond micro-pattern */
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% 35%, hsl(222 50% 12% / 0.7) 0%, transparent 70%),
+      repeating-linear-gradient(45deg,  transparent, transparent 20px, hsl(43 40% 50% / 0.025) 20px, hsl(43 40% 50% / 0.025) 21px),
+      repeating-linear-gradient(-45deg, transparent, transparent 20px, hsl(43 40% 50% / 0.025) 20px, hsl(43 40% 50% / 0.025) 21px);
+  }
+
+  /* Side gold border lines on wide screens */
+  body::before, body::after {
+    content: '';
+    position: fixed; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(180deg, transparent 0%, hsl(43 58% 50% / 0.3) 25%, hsl(43 58% 50% / 0.3) 75%, transparent 100%);
+    pointer-events: none; z-index: 100;
+  }
+  body::before { left: 0; }
+  body::after  { right: 0; }
+
+  /* Login page — no watermark */
+  #root::after { display: none; }
+
+  /* Authed pages — centred logo watermark, responsive */
+  .authed-layout::after {
+    content: '';
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    /* Mobile default */
+    width: 82vw; height: 82vw;
+    max-width: 380px; max-height: 380px;
+    background-image: url('/user-logo-watermark.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* iPad (768px+) */
+  @media (min-width: 768px) {
+    .authed-layout::after {
+      width: 60vw; height: 60vw;
+      max-width: 520px; max-height: 520px;
+      opacity: 0.14;
+    }
+  }
+
+  /* Desktop (1024px+) */
+  @media (min-width: 1024px) {
+    .authed-layout::after {
+      width: 50vw; height: 50vw;
+      max-width: 640px; max-height: 640px;
+      opacity: 0.13;
+    }
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: hsl(222 42% 9%); }
+::-webkit-scrollbar-thumb { background: hsl(43 38% 32% / 0.7); border-radius: 2px; }
+
+/* ── Gold divider ──────────────────────────────── */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(43 58% 50% / 0.5), transparent);
+}
+
+/* ── Section title with diamond decorators ─────── */
+/*  ◆ NEXT HAND PREDICTION ◆  */
+.ds-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(43 58% 58%);
+}
+.ds-section-title::before,
+.ds-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(43 58% 50% / 0.45));
+}
+.ds-section-title::after {
+  background: linear-gradient(90deg, hsl(43 58% 50% / 0.45), transparent);
+}
+.ds-section-title .diamond {
+  color: hsl(43 58% 55%);
+  font-size: 0.55em;
+}
+
+/* ── Premium card ──────────────────────────────── */
+.ds-card {
+  background: hsl(222 42% 10%);
+  border: 1px solid hsl(43 55% 48% / 0.25);
+  border-radius: 10px;
+  box-shadow: 0 2px 20px hsl(220 50% 4% / 0.6), inset 0 1px 0 hsl(43 55% 48% / 0.05);
+}
+
+/* ── Prediction recommendation highlight box ───── */
+/* Full-width coloured row: big 莊 on left, arc on right */
+.ds-rec-box {
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ds-rec-box-banker { background: hsl(355 65% 14%); border: 1.5px solid hsl(355 75% 48% / 0.7); }
+.ds-rec-box-player { background: hsl(213 65% 14%); border: 1.5px solid hsl(213 75% 48% / 0.7); }
+.ds-rec-box-tie    { background: hsl(142 55% 10%); border: 1.5px solid hsl(142 55% 38% / 0.7); }
+.ds-rec-box-observe{ background: hsl(222 42% 12%); border: 1.5px solid hsl(43 55% 48% / 0.4); }
+
+/* ── Probability row ───────────────────────────── */
+/* Each row: dark rounded pill, big char left, bar center, % right */
+.ds-prob-row {
+  background: hsl(222 40% 12%);
+  border: 1px solid hsl(222 28% 20%);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Probability bar ───────────────────────────── */
+.ds-prob-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: hsl(222 35% 17%);
+  overflow: hidden;
+}
+.ds-prob-fill-banker { height: 100%; border-radius: 4px; background: linear-gradient(90deg, hsl(355 70% 38%), hsl(355 75% 55%)); transition: width 0.6s ease; }
+.ds-prob-fill-player { height: 100%; border-radius: 4px; background: linear-gradient(90deg, hsl(213 70% 38%), hsl(213 75% 55%)); transition: width 0.6s ease; }
+.ds-prob-fill-tie    { height: 100%; border-radius: 4px; background: linear-gradient(90deg, hsl(142 50% 28%), hsl(142 55% 45%)); transition: width 0.6s ease; }
+
+/* ── Signal analysis segmented bar ─────────────── */
+/* Gold square blocks, 7 segments */
+.ds-signal-bar {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.ds-signal-seg {
+  width: 16px;
+  height: 10px;
+  border-radius: 2px;
+  background: hsl(222 35% 18%);
+}
+.ds-signal-seg.on {
+  background: hsl(43 58% 50%);
+}
+
+/* ── Bead cells ────────────────────────────────── */
+.ds-bead {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+  box-shadow: inset 0 -2px 4px hsl(0 0% 0% / 0.35), inset 0 1px 2px hsl(0 0% 100% / 0.15);
+}
+.ds-bead-banker {
+  background: radial-gradient(circle at 38% 32%, hsl(355 75% 62%), hsl(355 75% 40%));
+  border: 1.5px solid hsl(355 75% 68% / 0.9);
+  color: #fff;
+}
+.ds-bead-player {
+  background: radial-gradient(circle at 38% 32%, hsl(213 75% 62%), hsl(213 75% 40%));
+  border: 1.5px solid hsl(213 75% 68% / 0.9);
+  color: #fff;
+}
+.ds-bead-tie {
+  background: radial-gradient(circle at 38% 32%, hsl(142 55% 50%), hsl(142 55% 30%));
+  border: 1.5px solid hsl(142 55% 60% / 0.9);
+  color: #fff;
+}
+.ds-bead-empty {
+  background: hsl(222 40% 13%);
+  border: 1px solid hsl(222 28% 20%);
+}
+
+/* Bead road grid background */
+.ds-bead-grid {
+  background: hsl(222 45% 9%);
+  border: 1px solid hsl(222 30% 18%);
+  border-radius: 6px;
+  padding: 6px;
+  /* subtle grid lines */
+  background-image:
+    linear-gradient(hsl(222 30% 18% / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(222 30% 18% / 0.5) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Stat card ─────────────────────────────────── */
+.ds-stat-card {
+  background: hsl(222 42% 10%);
+  border: 1px solid hsl(43 55% 48% / 0.25);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 16px hsl(220 50% 4% / 0.5);
+}
+.ds-stat-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: hsl(43 62% 62%);
+}
+.ds-stat-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(220 14% 46%);
+  margin-top: 4px;
+}
+
+/* ── Font helpers ──────────────────────────────── */
+.font-brand    { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.28em; font-weight: 500; }
+.font-brand-zh { font-family: 'Noto Serif TC', Georgia, serif; letter-spacing: 0.25em; font-weight: 400; }
+
+/* ── Balance bar ───────────────────────────────── */
+.ds-balance-track {
+  height: 5px; border-radius: 3px;
+  background: hsl(222 35% 17%);
+  overflow: hidden; flex: 1;
+}
+
+/* ── Button press ──────────────────────────────── */
+.btn-press { transition: transform 0.1s ease; }
+.btn-press:active { transform: scale(0.95); }
+
+/* ── Responsive grid ───────────────────────────── */
+@media (min-width: 768px) {
+  .shoe-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+}
+@media (min-width: 1200px) {
+  .shoe-grid {
+    grid-template-columns: 380px 1fr 280px;
+  }
+}

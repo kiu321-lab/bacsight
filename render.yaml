@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bacsight
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production node dist/index.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: bacsight-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
